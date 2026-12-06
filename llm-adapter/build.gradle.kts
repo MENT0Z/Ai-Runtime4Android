@@ -1,18 +1,10 @@
 import java.util.Properties
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.devtools.ksp) // Enable KSP code generation
+    alias(libs.plugins.hiltAndroid)
 }
-
-val localProperties = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if(file.exists()) {
-        file.inputStream().use {
-            load(it)
-        }
-    }
-}
-
-val openRouterApiKey = localProperties.getProperty("OPENROUTER_API_KEY") ?: ""
 
 android {
     namespace = "com.mruraza.llm_adapter"
@@ -26,16 +18,6 @@ android {
         minSdk = 28
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        buildConfigField(
-            "String",
-            "OPENROUTER_API_KEY",
-            "\"$openRouterApiKey\""
-        )
-    }
-
-    buildFeatures {
-        buildConfig = true
     }
 
     compileOptions {
@@ -52,4 +34,16 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // lets work for the di
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
+    // lets take the common
+    implementation(project(":common"))
+    implementation(project(":data"))
+
+
+    //okhttp
+    implementation(libs.okhttp)
 }

@@ -1,9 +1,25 @@
+import java.util.Properties
+import kotlin.apply
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.devtools.ksp) // Enable KSP code generation
     alias(libs.plugins.hiltAndroid)
 }
+
+
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if(file.exists()) {
+        file.inputStream().use {
+            load(it)
+        }
+    }
+}
+
+val openRouterApiKey = localProperties.getProperty("OPENROUTER_API_KEY") ?: ""
+
 
 android {
     namespace = "com.mruraza.airuntime"
@@ -21,6 +37,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField(
+            "String",
+            "OPENROUTER_API_KEY",
+            "\"$openRouterApiKey\""
+        )
+
     }
 
     buildTypes {
@@ -36,6 +59,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true // added for BuildConfig Import
     }
 }
 
@@ -63,5 +87,8 @@ dependencies {
 
     // lets get the runtime core for now to test
     implementation(project(":runtime-core"))
+
+    // for open-router api key provider
+    implementation(project(":llm-adapter"))
 
 }
