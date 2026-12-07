@@ -34,10 +34,10 @@ data class OpenRouterConfig(
          * and override [models] if any of these are gone.
          */
         val DEFAULT_FREE_MODELS = listOf(
-            "meta-llama/llama-3.3-70b-instruct:free",
-            "deepseek/deepseek-chat-v3-0324:free",
-            "google/gemma-3-27b-it:free",
-            "mistralai/mistral-small-3.1-24b-instruct:free"
+//            "nvidia/nemotron-3-ultra-550b-a55b:free",
+//            "google/gemma-4-26b-a4b-it:free",
+            "nvidia/nemotron-3.5-lightning:free",
+            "liquid/lfm-3-1.7b:free"
         )
     }
 }
