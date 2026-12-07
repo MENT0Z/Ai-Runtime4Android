@@ -85,10 +85,12 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
 
-    // lets get the runtime core for now to test
+    // modules dependencies for Hilt aggregation & pipeline execution
     implementation(project(":runtime-core"))
-
-    // for open-router api key provider
+    implementation(project(":runtime-services"))
     implementation(project(":llm-adapter"))
+    implementation(project(":data"))
+    implementation(project(":common"))
+    implementation(project(":tool-adapters"))
 
 }

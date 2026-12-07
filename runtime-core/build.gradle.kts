@@ -37,7 +37,10 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
-    // lets take the common
+    // lets take the common & data & services & llm
     implementation(project(":common"))
     implementation(project(":data"))
+    implementation(project(":runtime-services"))
+    implementation(project(":llm-adapter"))
+    implementation(project(":tool-adapters"))
 }
